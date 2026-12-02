@@ -133,8 +133,8 @@
         '<button type="button" class="mgr-btn mgr-btn--ghost" data-act="agreement">View agreement</button>' +
         (b.status === "signed" ? '<button type="button" class="mgr-btn" data-act="deposit">Deposit received</button>' : "") +
         (b.status === "deposit_received" ? '<button type="button" class="mgr-btn" data-act="paid">Mark paid in full</button>' : "") +
-        (b.status !== "cancelled" ? '<button type="button" class="mgr-btn mgr-btn--ghost" data-act="cancel">Cancel</button>'
-                                  : '<button type="button" class="mgr-btn mgr-btn--ghost" data-act="reopen">Reopen</button>') +
+        (b.status === "cancelled" ? '<button type="button" class="mgr-btn mgr-btn--ghost" data-act="reopen">Reopen</button>' : "") +
+        '<button type="button" class="mgr-btn mgr-btn--ghost bkg-del" data-act="delete">Delete</button>' +
       "</div>" +
     "</div>";
   }
@@ -156,6 +156,7 @@
   function act(b, what, btn) {
     if (!b) return;
     if (what === "agreement") return showAgreement(b);
+    if (what === "delete") return del(b, btn);
 
     var now = new Date().toISOString(), patch;
     if (what === "deposit") patch = { status: "deposit_received", deposit_received_at: now };
@@ -181,16 +182,37 @@
       .catch(function (e) { btn.disabled = false; status("Couldn't save: " + e.message, true); });
   }
 
+  // Delete for good — for test entries and cancellations the owners don't want
+  // to keep. If the booking was holding dates, the calendar is rebuilt so
+  // they go back on sale.
+  function del(b, btn) {
+    var holding = window.BMGBookings.holdsDates(b);
+    var msg = "Delete " + b.guest_name + "'s booking (" + b.home_name + ", " + fmt(b.check_in) + " → " + fmt(b.check_out) +
+      ") permanently?\n\nThe signed agreement is deleted with it and can't be recovered." +
+      (holding ? " The dates go back on the calendar." : "");
+    if (!window.confirm(msg)) return;
+    btn.disabled = true;
+    window.BMGBookings.remove(b.id)
+      .then(function () {
+        rows = rows.filter(function (r) { return r !== b; });
+        render();
+        if (holding) return refreshCalendar("Deleted.");
+        status("Deleted.", false);
+      })
+      .catch(function (e) { btn.disabled = false; status("Couldn't delete: " + e.message, true); });
+  }
+
   // Ask the Bookings workflow to rebuild the calendar now. Best-effort: the
   // scheduled run does the same job, so a token without Actions permission
   // means "tomorrow", not "broken".
-  function refreshCalendar() {
+  function refreshCalendar(done) {
+    done = done || "Saved.";
     var tokenEl = document.getElementById("mgr-token");
     var token = tokenEl && tokenEl.value.trim();
     var branchEl = document.getElementById("mgr-branch");
     var ref = (branchEl && branchEl.value.trim()) || "main";
     if (!token) {
-      status("Saved. Paste your GitHub token above to push the calendar update now — otherwise it lands at the next daily run.", false);
+      status(done + " Paste your GitHub token above to push the calendar update now — otherwise it lands at the next daily run.", false);
       return;
     }
     return fetch("https://api.github.com/repos/" + OWNER + "/" + REPO + "/actions/workflows/" + WORKFLOW + "/dispatches", {
@@ -202,10 +224,10 @@
       },
       body: JSON.stringify({ ref: ref })
     }).then(function (r) {
-      if (r.status === 204) { status("Saved. The calendar updates in about a minute.", false); return; }
+      if (r.status === 204) { status(done + " The calendar updates in about a minute.", false); return; }
       throw new Error("HTTP " + r.status);
     }).catch(function () {
-      status("Saved. Couldn't start the calendar rebuild — check the token has Actions: Read and write. It will update at the next daily run.", true);
+      status(done + " Couldn't start the calendar rebuild — check the token has Actions: Read and write. It will update at the next daily run.", true);
     });
   }
 

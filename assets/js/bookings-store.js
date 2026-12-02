@@ -121,11 +121,26 @@
     });
   }
 
+  // Deletes a booking for good. Asks for the deleted row back: if row-level
+  // security has no delete policy, Supabase answers "OK" but deletes nothing,
+  // so an empty answer is reported as a failure instead of a silent no-op.
+  function remove(id) {
+    var t = token();
+    if (!t) return Promise.reject(new Error("Not signed in."));
+    return rest("/rest/v1/" + cfg().table + "?id=eq." + encodeURIComponent(id), {
+      method: "DELETE", token: t,
+      headers: { Prefer: "return=representation" }
+    }).then(function (rows) {
+      if (!rows || !rows.length) throw new Error("nothing was deleted (the owners-can-delete policy may be missing, see README)");
+      return rows;
+    });
+  }
+
   window.BMGBookings = {
     BLOCKING: BLOCKING,
     configured: configured, save: save,
     signIn: signIn, signOut: signOut, session: session,
-    list: list, update: update,
+    list: list, update: update, remove: remove,
     rest: rest, token: token, cfg: cfg,
     nightsOf: nightsOf, holdsDates: holdsDates, addDaysISO: addDaysISO
   };

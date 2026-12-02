@@ -315,6 +315,8 @@ create policy "anon can file a signed booking" on bookings for insert to anon wi
 -- Reading and updating require an owner signed in through Supabase Auth.
 create policy "owners can read"   on bookings for select to authenticated using (true);
 create policy "owners can update" on bookings for update to authenticated using (true) with check (true);
+-- Deleting (test entries, cancellations the owners don't want to keep).
+create policy "owners can delete" on bookings for delete to authenticated using (true);
 ```
 
 **2 — The owner login.** Supabase → **Authentication → Users → Add user**, with
