@@ -126,6 +126,21 @@ use; the owners confirm against the stored list before collecting payment.
 The signup popup now tells guests they may receive offers and open dates, which
 is what makes these messages appropriate to send.
 
+### Designed layouts (winter holiday e-mail)
+
+The composer has a **Layout** picker. *Plain text* sends the message as typed.
+*Winter holiday (designed)* wraps it in a graphical e-mail built in
+`assets/js/email-layouts.js`: a winter header, a Bryce Resort ski photo, the
+owner's message, a "winter gift" box ($75 off December stays, $50 off other
+months), the two homes and a book button. The template
+**Winter holiday offer** loads the wording and picks the layout for you.
+
+- Change the discount by editing `WINTER_OFFER` at the top of that file.
+- Photos come from `assets/img/email/` on the live site, so the layout only
+  shows them once it has been deployed to `main`.
+- The discount is applied by hand: the e-mail asks guests to book on the site
+  and reply to the e-mail, and the owners take it off before payment.
+
 ## Booking requests & the signed agreement
 
 When a guest completes step 3 of the booking flow they have already ticked
