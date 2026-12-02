@@ -131,8 +131,8 @@ is what makes these messages appropriate to send.
 The composer has a **Layout** picker. *Plain text* sends the message as typed.
 *Winter holiday (designed)* wraps it in a graphical e-mail built in
 `assets/js/email-layouts.js`: a winter header, a Bryce Resort ski photo, the
-owner's message, a "winter gift" box ($75 off December stays, $50 off stays
-through March 31, 2027, not combinable with the first-booking $50), the two homes and a book button. The template
+owner's message, a "winter gift" box ($75 off December 2026 stays, $50 off stays
+through March 31, 2027 — nothing after that, not combinable with the first-booking $50), the two homes and a book button. The template
 **Winter holiday offer** loads the wording and picks the layout for you.
 
 - Change the amounts or end date by editing `WINTER_OFFER` at the top of that file.

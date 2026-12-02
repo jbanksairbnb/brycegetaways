@@ -329,7 +329,7 @@
       layout: "winter",
       subject: "Winter at Bryce Resort: $75 off December stays, {{first_name}}",
       body: "Hi {{first_name}},\n\nWinter is settling in over Bryce Resort, and there’s nothing better than a day on the slopes followed by a night by the fire with the people you love.\n\n" +
-        "Thank you for signing up with us. To celebrate the season, we’re taking $75 off any December stay and $50 off a stay from January through March at The Chalet or The Cabin, our two homes side by side just a short walk from the ski runs.\n\n" +
+        "Thank you for signing up with us. To celebrate the season, we’re taking $75 off any stay this December and $50 off a stay from January through March 2027 at The Chalet or The Cabin, our two homes side by side just a short walk from the ski runs.\n\n" +
         "We’d love to host you this winter.\n\nHappy holidays,\nJonathan & Anna" },
     { name: "Past-guest thank-you + discount",
       subject: "Thank you for staying with us, {{first_name}} — [[AMOUNT]] off your next stay",
