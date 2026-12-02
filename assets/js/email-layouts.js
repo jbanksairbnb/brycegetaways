@@ -19,7 +19,7 @@
   var BOOK = SITE + "#homes";
 
   // The winter offer. Change these two numbers to change the e-mail.
-  var WINTER_OFFER = { december: 75, otherMonths: 50 };
+  var WINTER_OFFER = { december: 75, otherMonths: 50, endsLabel: "March 31, 2027" };
 
   var C = {
     night: "#16302a", pine: "#2c453a", snow: "#ffffff", bone: "#f7f5f1",
@@ -101,9 +101,10 @@
         '<div style="font-family:' + SERIF + ';font-size:28px;color:' + C.ink + ';margin:12px 0 18px;">Our winter gift to you</div>' +
         '<div style="font-size:0;text-align:center;">' +
           offerCard(C.holly, d, "December stays", "any stay in December") +
-          offerCard(C.pine, m, "All other months", "a stay in any other month") +
+          offerCard(C.pine, m, "January to March", "a stay through " + WINTER_OFFER.endsLabel) +
         "</div>" +
         '<p style="margin:8px 20px 22px;font-family:' + SANS + ';font-size:14px;line-height:1.55;color:' + C.body + ';">Book direct on our website, then reply to this e-mail to let us know. We&rsquo;ll take it off your total before you pay.</p>' +
+        '<p style="margin:-12px 20px 22px;font-family:' + SANS + ';font-size:12px;line-height:1.5;color:' + C.muted + ';">For stays through ' + WINTER_OFFER.endsLabel + '. One discount per stay; can&rsquo;t be combined with other offers, including the first-booking $50.</p>' +
         button("Check dates &amp; book", BOOK, C.holly) +
       "</td></tr>" +
 
@@ -139,8 +140,9 @@
 
     var plain = "OUR WINTER GIFT TO YOU\n" +
       "  $" + d + " off any stay in December\n" +
-      "  $" + m + " off a stay in any other month\n" +
-      "Book direct at " + BOOK + " and reply to this e-mail to let us know. We'll take it off your total before you pay.";
+      "  $" + m + " off a stay from January through " + WINTER_OFFER.endsLabel + "\n" +
+      "Book direct at " + BOOK + " and reply to this e-mail to let us know. We'll take it off your total before you pay.\n" +
+      "For stays through " + WINTER_OFFER.endsLabel + ". One discount per stay; can't be combined with other offers, including the first-booking $50.";
     return { html: html, plain: plain };
   }
 
