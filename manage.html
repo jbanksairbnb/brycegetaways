@@ -81,7 +81,7 @@
     .gst-pick { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
     .gst-pick .bkg-guest, .gst-pick .bkg-meta { display: block; }
     .gst-stay { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-    .gst-stay select, .gst-stay input, #gst-notes, .gst-tools input, .gst-tools select, #gst-subject, #gst-body, #gst-tpl, #gst-testTo { font-family: var(--sans); font-size: 14px; padding: 9px 11px; border: 1px solid var(--hairline-strong); background: var(--bone); }
+    .gst-stay select, .gst-stay input, #gst-notes, .gst-tools input, .gst-tools select, #gst-subject, #gst-body, #gst-tpl, #gst-layout, #gst-testTo { font-family: var(--sans); font-size: 14px; padding: 9px 11px; border: 1px solid var(--hairline-strong); background: var(--bone); }
     .gst-tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
     .gst-sub { display: block; margin-top: 12px; font-size: 14px; }
     #gst-subject, #gst-body { width: 100%; box-sizing: border-box; margin-bottom: 10px; }
@@ -89,6 +89,8 @@
     .gst-unsub { opacity: .6; background: #f6f4f1; }
     .gst-flag { margin-top: 8px; padding: 6px 10px; font-size: 13px; background: #fdf3f1; border-left: 3px solid #a8442f; color: #8c3524; }
     .bkg-del { color: #a8442f; border-color: rgba(168, 68, 47, .45); margin-left: auto; }
+    .gst-toggle { margin: 10px 0 6px; }
+    .gst-list { max-height: 460px; overflow-y: auto; }
     .gst-hist { padding: 4px 0; border-bottom: 1px solid var(--hairline); }
     @media (max-width: 620px) { .bkg-actions .mgr-btn { flex: 1 1 auto; } }
   </style>
@@ -246,7 +248,8 @@
           <button id="gst-selnone" class="mgr-btn mgr-btn--ghost" type="button">Clear selection</button>
         </div>
         <div id="gst-editor" class="bkg-card" hidden></div>
-        <div id="gst-list"></div>
+        <button id="gst-toggle" class="mgr-btn mgr-btn--ghost gst-toggle" type="button" aria-expanded="true" aria-controls="gst-list">Hide guest list</button>
+        <div id="gst-list" class="gst-list"></div>
 
         <div id="gst-compose">
           <h3 class="bkg-h">Write a message</h3>

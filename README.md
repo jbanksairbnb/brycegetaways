@@ -126,6 +126,22 @@ use; the owners confirm against the stored list before collecting payment.
 The signup popup now tells guests they may receive offers and open dates, which
 is what makes these messages appropriate to send.
 
+### Bot signups
+
+Bots submit the discount form with real people's e-mail addresses under
+gibberish names ("ijhIyrcruqlTfnKzaBDJ"). Two layers stop them:
+
+- **On the site** (`discount.js`): a hidden "website" field people never see, a
+  minimum time before submitting, and a gibberish-name check. A bot gets a
+  thank-you screen but nothing is stored, no code e-mail goes to the victim,
+  and the owners get no Formspree notice.
+- **In Supabase**: `is_bot_name()` plus a before-insert trigger on
+  `discount_signups` (and `guests`) drop bot rows and log them in
+  `blocked_signups`, so direct posts to the API are caught too. Check that table
+  in the Supabase editor if a real guest says their signup didn't arrive.
+
+On Dec 3, 2026, 115 bot signups were moved there and removed from the guest list.
+
 ### Designed layouts (winter holiday e-mail)
 
 The composer has a **Layout** picker. *Plain text* sends the message as typed.

@@ -47,6 +47,13 @@
     return seen() ? "returning" : "new";
   }
 
+  // Bots fill this form with real people's e-mails under gibberish names
+  // ("ijhIyrcruqlTfnKzaBDJ"). Same rule as is_bot_name() in Supabase.
+  function looksLikeBot(name) {
+    return /^[A-Za-z]{12,}$/.test(name) && /[a-z]/.test(name) && (name.match(/[A-Z]/g) || []).length >= 3;
+  }
+  var formShownAt = 0;
+
   function validEmail(s) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s || ""); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
@@ -156,11 +163,13 @@
       '<form class="dq-form" novalidate>' +
         '<label class="dq-field"><span>Name</span><input type="text" id="dq-name" autocomplete="name" required></label>' +
         '<label class="dq-field"><span>Email</span><input type="email" id="dq-email" autocomplete="email" required></label>' +
+        '<label class="dq-hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">Website<input type="text" id="dq-website" tabindex="-1" autocomplete="off"></label>' +
         '<div class="dq-err" id="dq-err" role="alert"></div>' +
         '<button type="submit" class="btn btn--dark dq-submit">SEND MY $' + amount() + ' CODE</button>' +
         '<p class="dq-fine">One code per guest, good for your first booking only. We’ll e-mail you about your stay, plus the occasional offer or open dates — never spam, and every e-mail has an unsubscribe link.</p>' +
       '</form>';
     var form = els.body.querySelector(".dq-form");
+    formShownAt = Date.now();
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var name = document.getElementById("dq-name").value.trim();
@@ -169,6 +178,15 @@
       if (!name) { err.textContent = "Please add your name."; return; }
       if (!validEmail(email)) { err.textContent = "Please add a valid e-mail address."; return; }
       err.textContent = "";
+      // Bot? Show the normal thank-you but store, e-mail and notify nothing:
+      // a hidden field people never see was filled, the form was sent faster
+      // than a person can type, or the name is gibberish.
+      var hp = document.getElementById("dq-website");
+      if ((hp && hp.value) || Date.now() - formShownAt < 2500 || looksLikeBot(name)) {
+        els.body.innerHTML = '<div class="dq-eyebrow">You’re in</div><h3 class="dq-title">Thanks!</h3>' +
+          '<p class="dq-sub">Check your inbox for your code.</p>';
+        return;
+      }
       var btn = form.querySelector(".dq-submit");
       btn.disabled = true; btn.textContent = "SENDING…";
       signup(name, email).then(function (out) { renderSuccess(out.rec, out.emailed); })

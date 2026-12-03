@@ -120,6 +120,21 @@
       });
     }
     updateCompose();
+    updateToggle(list.length);
+  }
+
+  /* ------------------------------------------- show / hide the guest list */
+  // Collapsing the list brings the composer up the page. Filters, search and
+  // "Select all shown" still work while it's hidden. Remembered per browser.
+  var LIST_KEY = "bmg_guest_list_hidden";
+  function listHidden() { try { return localStorage.getItem(LIST_KEY) === "1"; } catch (e) { return false; } }
+  function setListHidden(h) { try { localStorage.setItem(LIST_KEY, h ? "1" : "0"); } catch (e) {} }
+  function updateToggle(n) {
+    if (!el.toggle) return;
+    var hidden = listHidden();
+    el.list.hidden = hidden;
+    el.toggle.setAttribute("aria-expanded", String(!hidden));
+    el.toggle.textContent = hidden ? "Show guest list (" + (n == null ? visible().length : n) + ")" : "Hide guest list";
   }
 
   function row(g) {
@@ -482,12 +497,13 @@
   function init() {
     el.card = document.getElementById("gst");
     if (!el.card) return;
-    ["login", "panel", "status", "summary", "list", "editor", "search", "filter", "compose", "to", "subject", "body", "tpl", "layout", "send", "preview", "testTo", "history"]
+    ["login", "panel", "status", "summary", "list", "editor", "search", "filter", "compose", "to", "subject", "body", "tpl", "layout", "toggle", "send", "preview", "testTo", "history"]
       .forEach(function (k) { el[k] = document.getElementById("gst-" + k); });
 
     if (!api() || !api().configured()) { el.login.innerHTML = '<p class="mgr-sub">Supabase isn\'t configured yet.</p>'; return; }
 
     fillTemplateMenu();
+    if (el.toggle) el.toggle.addEventListener("click", function () { setListHidden(!listHidden()); updateToggle(); });
     if (el.layout) {
       var L = (window.BMGEmailLayouts && window.BMGEmailLayouts.list) || [{ key: "", name: "Plain text" }];
       el.layout.innerHTML = L.map(function (x) { return '<option value="' + esc(x.key) + '">Layout: ' + esc(x.name) + "</option>"; }).join("");
