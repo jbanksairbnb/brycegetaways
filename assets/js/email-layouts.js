@@ -106,7 +106,7 @@
           offerCard(C.holly, amt, "December &amp; January", "a stay in " + WINTER_OFFER.monthsLabel, 380, WINTER_OFFER.code) +
         "</div>" +
         '<p style="margin:8px 20px 22px;font-family:' + SANS + ';font-size:14px;line-height:1.55;color:' + C.body + ';">Book direct on our website and enter the code when you request your dates. It comes off your total automatically.</p>' +
-        '<p style="margin:-12px 20px 22px;font-family:' + SANS + ';font-size:12px;line-height:1.5;color:' + C.muted + ';">For stays from now through ' + WINTER_OFFER.endsLabel + ' only. One discount per stay; can&rsquo;t be combined with other offers, including the first-booking $50.</p>' +
+        '<p style="margin:-12px 20px 22px;font-family:' + SANS + ';font-size:12px;line-height:1.5;color:' + C.muted + ';">For stays from now through ' + WINTER_OFFER.endsLabel + ' only. One discount per stay; can&rsquo;t be combined with other offers, including the first-booking $50. Valid only on bookings made directly at brycemountaingetaways.com; it does not apply to bookings on Airbnb, VRBO, Booking.com or any other site.</p>' +
         button("Check dates &amp; book", CALENDAR, C.holly) +
       "</td></tr>" +
 
@@ -143,7 +143,7 @@
     var plain = "OUR WINTER GIFT TO YOU\n" +
       "  $" + amt + " off a stay in " + WINTER_OFFER.monthsLabel + "\n" +
       "Use promo code " + WINTER_OFFER.code + " when you book direct: " + CALENDAR + "\n" +
-      "For stays from now through " + WINTER_OFFER.endsLabel + " only. One discount per stay; can't be combined with other offers, including the first-booking $50.";
+      "For stays from now through " + WINTER_OFFER.endsLabel + " only. One discount per stay; can't be combined with other offers, including the first-booking $50. Valid only on bookings made directly at brycemountaingetaways.com; it does not apply to bookings on Airbnb, VRBO, Booking.com or any other site.";
     return { html: html, plain: plain };
   }
 
