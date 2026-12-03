@@ -803,13 +803,48 @@ a.venue:hover .venue__link { color: var(--pine-dark); }
 .cal-est { font-size: 11.5px; color: var(--muted-grey); letter-spacing: .02em; }
 .cal-request:disabled { opacity: .4; cursor: not-allowed; }
 
+/* Phones: keep everything inside the screen width. The season tabs and the
+   footer links were a little too wide, which made phones zoom the whole page
+   out (and pushed the calendar's Continue bar off screen). */
 @media (max-width: 640px) {
-  .cal-overlay { padding: 0; }
-  .cal-modal { max-height: 100vh; }
-  .cal-head { padding: 20px; }
-  .cal-home__name { font-size: 24px; }
-  .cal-months { padding: 18px; grid-template-columns: 1fr; }
-  .cal-foot { padding: 16px 20px; }
+  .season-tabs { gap: 0; overflow: visible; }
+  .season-tab { flex: 1 1 0; min-width: 0; padding: 14px 2px; font-size: 11px; letter-spacing: .08em; text-align: center; }
+  .footer-links { flex-wrap: wrap; gap: 12px 22px; }
+  body { overflow-x: clip; }
+}
+
+.cal-months { min-height: 0; }
+.cal-request:not(:disabled) { background: var(--pine); border-color: var(--pine); }
+.cal-foot.is-ready { animation: cal-foot-pop .5s ease; }
+@keyframes cal-foot-pop { 0% { background: #dfe7e1; } 100% { background: var(--sand); } }
+
+/* Phones: a full-screen panel. The months scroll; the header and the
+   Continue bar stay put, so Continue is always on screen. */
+@media (max-width: 640px) {
+  .cal-overlay { padding: 0; align-items: stretch; overflow: hidden; }
+  .cal-modal { max-width: none; height: 100vh; height: 100dvh; max-height: none; box-shadow: none; overflow: hidden; }
+  .cal-head { padding: 14px 16px 12px; gap: 10px; }
+  .cal-home { gap: 12px; padding-right: 34px; }
+  .cal-home__img { width: 44px; height: 44px; }
+  .cal-home__eyebrow { margin-bottom: 5px; }
+  .cal-home__name { font-size: 22px; }
+  .cal-toggle { width: 100%; }
+  .cal-tab { flex: 1; padding: 9px 8px; }
+  .cal-legend { padding: 8px 16px; font-size: 11px; gap: 6px; }
+  .cal-legend .cal-key { width: 12px; height: 12px; margin-left: 6px; }
+  .cal-minnote { margin-left: 0; width: 100%; }
+  .cal-months { padding: 14px 12px; grid-template-columns: minmax(0, 1fr); -webkit-overflow-scrolling: touch; }
+  .cal-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+  .cal-cell { min-height: 42px; padding: 3px 1px; min-width: 0; }
+  .cal-price { font-size: 9.5px; }
+  .cal-min { font-size: 8px; }
+  .cal-foot {
+    flex-direction: column; align-items: stretch; gap: 10px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    box-shadow: 0 -6px 18px rgba(12, 14, 13, .12);
+  }
+  .cal-summary { font-size: 13.5px; line-height: 1.4; }
+  .cal-request { width: 100%; padding-top: 16px; padding-bottom: 16px; font-size: 14px; }
 }
 
 /* ==========================================================================

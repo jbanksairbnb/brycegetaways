@@ -85,7 +85,7 @@
         '<div class="cal-months"></div>' +
         '<div class="cal-foot">' +
           '<div class="cal-summary">Select your check-in date</div>' +
-          '<button class="btn btn--dark cal-request" type="button" disabled>CONTINUE</button>' +
+          '<button class="btn btn--dark cal-request" type="button" disabled>CONTINUE &rarr;</button>' +
         '</div>' +
       '</div>';
     document.body.appendChild(overlay);
@@ -223,6 +223,11 @@
         els.summary.innerHTML = fmt(state.start) + " &rarr; " + fmt(state.end) +
           ' &middot; <strong>' + n + " nights</strong> &middot; " + money(total) +
           ' <span class="cal-est">est. before taxes &amp; fees</span>';
+        if (els.request.disabled) {
+          // Dates just became bookable: make Continue obvious.
+          var foot = els.request.parentNode;
+          foot.classList.remove("is-ready"); void foot.offsetWidth; foot.classList.add("is-ready");
+        }
         els.request.disabled = false;
       }
     } else if (state.start) {
