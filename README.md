@@ -152,8 +152,6 @@ owner's message, a "winter gift" box ($100 off a stay in December 2026 or Januar
 **Winter holiday offer** loads the wording and picks the layout for you.
 
 - Change the amount or end date by editing `WINTER_OFFER` at the top of that file.
-- The template's open dates were read off the calendar on Dec 3, 2026; update
-  them in the composer before each send.
 - Photos come from `assets/img/email/` on the live site, so the layout only
   shows them once it has been deployed to `main`.
 - The discount is applied by hand: the e-mail asks guests to book on the site

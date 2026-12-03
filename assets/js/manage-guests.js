@@ -345,9 +345,7 @@
       subject: "Winter at Bryce Resort: $100 off your stay, {{first_name}}",
       body: "Hi {{first_name}},\n\nWinter is settling in over Bryce Resort, and there’s nothing better than a day on the slopes followed by a night by the fire with the people you love.\n\n" +
         "Thank you for signing up with us. To celebrate the season, we’re taking $100 off a stay at The Chalet or The Cabin in December or January.\n\n" +
-        "We still have open weekdays and weekends this winter:\n" +
-        "• The Chalet: Dec 13–23, including the weekend of Dec 18–20, and Jan 8–15, including the weekend of Jan 8–10\n" +
-        "• The Cabin: weekdays Dec 14–19 and Jan 10–15\n\n" +
+        "We still have open weekdays and weekends available at both homes this winter, so there’s plenty of time to plan a getaway.\n\n" +
         "We’d love to host you this winter.\n\nHappy holidays,\nJonathan & Anna" },
     { name: "Past-guest thank-you + discount",
       subject: "Thank you for staying with us, {{first_name}} — [[AMOUNT]] off your next stay",
