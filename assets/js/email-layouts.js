@@ -19,7 +19,7 @@
   var BOOK = SITE + "#homes";
 
   // The winter offer. Change these two numbers to change the e-mail.
-  var WINTER_OFFER = { december: 75, otherMonths: 50, endsLabel: "March 31, 2027" };
+  var WINTER_OFFER = { amount: 100, monthsLabel: "December or January", endsLabel: "January 31, 2027" };
 
   var C = {
     night: "#16302a", pine: "#2c453a", snow: "#ffffff", bone: "#f7f5f1",
@@ -47,8 +47,8 @@
     return '<div style="font-family:' + SANS + ';font-size:' + size + 'px;letter-spacing:10px;color:' + color + ';line-height:1;">&#10052; &#10022; &#10052; &#10022; &#10052;</div>';
   }
 
-  function offerCard(bg, amount, label, sub) {
-    return '<div style="display:inline-block;vertical-align:top;width:100%;max-width:262px;margin:0 6px 12px;">' +
+  function offerCard(bg, amount, label, sub, maxw) {
+    return '<div style="display:inline-block;vertical-align:top;width:100%;max-width:' + (maxw || 262) + 'px;margin:0 6px 12px;">' +
       '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:' + bg + ';border-radius:6px;">' +
       '<tr><td align="center" style="padding:22px 16px 20px;border:2px solid ' + C.gold + ';border-radius:6px;">' +
         '<div style="font-family:' + SANS + ';font-size:11px;letter-spacing:3px;text-transform:uppercase;color:' + C.gold + ';">' + label + "</div>" +
@@ -73,7 +73,7 @@
   }
 
   function winter(o) {
-    var d = WINTER_OFFER.december, m = WINTER_OFFER.otherMonths;
+    var amt = WINTER_OFFER.amount;
     var html =
       '<div style="margin:0;padding:0;background:' + C.night + ';">' +
       '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:' + C.night + ';"><tr><td align="center" style="padding:24px 10px;">' +
@@ -100,8 +100,7 @@
         flakes(C.holly, 12) +
         '<div style="font-family:' + SERIF + ';font-size:28px;color:' + C.ink + ';margin:12px 0 18px;">Our winter gift to you</div>' +
         '<div style="font-size:0;text-align:center;">' +
-          offerCard(C.holly, d, "December 2026", "any stay in December 2026") +
-          offerCard(C.pine, m, "January to March 2027", "a stay through " + WINTER_OFFER.endsLabel) +
+          offerCard(C.holly, amt, "December &amp; January", "a stay in " + WINTER_OFFER.monthsLabel, 380) +
         "</div>" +
         '<p style="margin:8px 20px 22px;font-family:' + SANS + ';font-size:14px;line-height:1.55;color:' + C.body + ';">Book direct on our website, then reply to this e-mail to let us know. We&rsquo;ll take it off your total before you pay.</p>' +
         '<p style="margin:-12px 20px 22px;font-family:' + SANS + ';font-size:12px;line-height:1.5;color:' + C.muted + ';">For stays from now through ' + WINTER_OFFER.endsLabel + ' only. One discount per stay; can&rsquo;t be combined with other offers, including the first-booking $50.</p>' +
@@ -139,8 +138,7 @@
       "</table></td></tr></table></div>";
 
     var plain = "OUR WINTER GIFT TO YOU\n" +
-      "  $" + d + " off any stay in December 2026\n" +
-      "  $" + m + " off a stay from January through " + WINTER_OFFER.endsLabel + "\n" +
+      "  $" + amt + " off a stay in " + WINTER_OFFER.monthsLabel + "\n" +
       "Book direct at " + BOOK + " and reply to this e-mail to let us know. We'll take it off your total before you pay.\n" +
       "For stays from now through " + WINTER_OFFER.endsLabel + " only. One discount per stay; can't be combined with other offers, including the first-booking $50.";
     return { html: html, plain: plain };
