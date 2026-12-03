@@ -322,6 +322,9 @@
       build();
       bindTriggers();
       window.BMGCalendar = { open: open };
+      // A link like index.html?cal=modern opens the calendar straight away.
+      var cm = window.location.search.match(/[?&]cal=([a-z]+)/);
+      if (cm) open(cm[1]);
     })
     .catch(function () { /* leave the buttons as plain #book links on failure */ });
 })();

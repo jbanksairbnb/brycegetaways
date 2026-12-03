@@ -49,12 +49,49 @@
 
   // First-booking $50 credit, applied off the total when the guest holds a code
   // (see assets/js/discount.js). A flat coupon off the grand total — never below 0.
-  function discountFor() {
+  function firstBookingDiscount() {
     if (!window.BMGDiscount || typeof window.BMGDiscount.amountFor !== "function") return 0;
     var d = window.BMGDiscount.amountFor(st.email);
     return d > 0 ? d : 0;
   }
-  function discountLabel() { return (window.BMGDiscount && window.BMGDiscount.label && window.BMGDiscount.label()) || "First-booking discount"; }
+
+  // Promo codes (site-config.js → promoCodes). A valid promo replaces the
+  // first-booking discount; the two never stack.
+  var PROMO_KEY = "bmg_promo";
+  function promoList() { return (window.BMGConfig && window.BMGConfig.promoCodes) || []; }
+  function findPromo(code) {
+    code = String(code || "").trim().toUpperCase();
+    if (!code) return null;
+    return promoList().filter(function (p) { return String(p.code).toUpperCase() === code; })[0] || null;
+  }
+  // { amount, promo, msg }: amount is 0 with a reason when it doesn't apply.
+  function promoCheck() {
+    var raw = String(st.promo || "").trim();
+    if (!raw) return { amount: 0 };
+    var p = findPromo(raw);
+    if (!p) return { amount: 0, msg: "That code isn’t valid." };
+    if ((p.checkInFrom && st.start < p.checkInFrom) || (p.checkInThrough && st.start > p.checkInThrough)) {
+      return { amount: 0, msg: p.code + " is only " + (p.rule || "valid for certain dates") + "." };
+    }
+    return { amount: Number(p.amount) || 0, promo: p, msg: p.code + " applied: " + money(Number(p.amount) || 0) + " off." };
+  }
+  function discountFor() {
+    var pr = promoCheck();
+    if (pr.amount > 0) { st.discKind = "promo"; return pr.amount; }
+    var d = firstBookingDiscount();
+    st.discKind = d > 0 ? "first" : "";
+    return d;
+  }
+  function discountLabel() {
+    var pr = promoCheck();
+    if (pr.amount > 0) return pr.promo.label || ("Promo " + pr.promo.code);
+    return (window.BMGDiscount && window.BMGDiscount.label && window.BMGDiscount.label()) || "First-booking discount";
+  }
+  // A promo link (?promo=CODE) is remembered for this visit.
+  try {
+    var pm = window.location.search.match(/[?&]promo=([^&#]+)/);
+    if (pm) sessionStorage.setItem(PROMO_KEY, decodeURIComponent(pm[1]).toUpperCase());
+  } catch (e) {}
 
   function compute() {
     var h = homeObj(st.homeKey), n = nights(st.start, st.end), sub = 0;
@@ -133,12 +170,25 @@
         '<label class="bk-field"><span>Dogs</span><select id="bk-dogs">' + dogOpts + "</select>" +
           '<small class="bk-hint">Up to 2 dogs · more? <a href="#contact" data-bk-contact>contact us</a></small></label>' +
       "</div>" +
+      '<div class="bk-promo"><label class="bk-field"><span>Promo code</span>' +
+        '<div class="bk-promo__row"><input id="bk-promo" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" value="' + esc(st.promo || "") + '" placeholder="Optional">' +
+        '<button type="button" class="btn btn--light-outline" id="bk-promo-apply">APPLY</button></div></label>' +
+        '<div class="bk-promo__msg" id="bk-promo-msg" role="status"></div></div>' +
       '<div class="bk-summary" id="bk-summary"></div>' +
       '<div class="bk-actions"><button type="button" class="btn btn--light-outline" id="bk-back-cal">&larr; Dates</button>' +
       '<button type="button" class="btn btn--dark" id="bk-to2">CONTINUE</button></div>';
     document.getElementById("bk-guests").addEventListener("change", function () { st.guests = +this.value; });
     document.getElementById("bk-dogs").addEventListener("change", function () { st.dogs = +this.value; renderSummary(); });
     document.getElementById("bk-back-cal").addEventListener("click", function () { close(); if (window.BMGCalendar) window.BMGCalendar.open(st.homeKey); });
+    var promoIn = document.getElementById("bk-promo");
+    function applyPromo() {
+      st.promo = promoIn.value.trim().toUpperCase(); promoIn.value = st.promo;
+      try { if (st.promo) sessionStorage.setItem(PROMO_KEY, st.promo); else sessionStorage.removeItem(PROMO_KEY); } catch (e) {}
+      renderSummary();
+    }
+    document.getElementById("bk-promo-apply").addEventListener("click", applyPromo);
+    promoIn.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); applyPromo(); } });
+    promoIn.addEventListener("change", applyPromo);
     document.getElementById("bk-to2").addEventListener("click", renderStep2);
     els.body.querySelector("[data-bk-contact]").addEventListener("click", function (e) { e.preventDefault(); close(); gotoContact(); });
     renderSummary();
@@ -146,6 +196,12 @@
 
   function renderSummary() {
     var c = compute();
+    var pm = document.getElementById("bk-promo-msg");
+    if (pm) {
+      var pr = promoCheck(), first = firstBookingDiscount();
+      pm.textContent = pr.msg ? pr.msg + (pr.amount > 0 && first > 0 ? " (Replaces your first-booking discount; offers don’t combine.)" : "") : "";
+      pm.className = "bk-promo__msg" + (pr.msg && !(pr.amount > 0) ? " is-err" : "");
+    }
     var due = c.fullNow
       ? '<div class="bk-row bk-row--sub"><span>Due now (full amount)</span><span>' + money(c.total) + "</span></div>"
       : '<div class="bk-row bk-row--sub"><span>Due now to hold (10%)</span><span>' + money(c.deposit) + "</span></div>" +
@@ -484,7 +540,7 @@
 
   function renderDone(c) {
     // The request is in — mark the first-booking discount used (local + Supabase).
-    if (c.disc > 0 && window.BMGDiscount && window.BMGDiscount.markRedeemed) {
+    if (c.disc > 0 && st.discKind === "first" && window.BMGDiscount && window.BMGDiscount.markRedeemed) {
       window.BMGDiscount.markRedeemed(st.email);
     }
     setStep(3);
@@ -525,7 +581,8 @@
 
   function open(homeKey, start, end) {
     if (!homeObj(homeKey)) return;
-    st = { homeKey: homeKey, start: start, end: end, guests: 2, dogs: 0, name: "", email: "", phone: "", address: "", agreed: false, signature: "", step: 1 };
+    st = { homeKey: homeKey, start: start, end: end, guests: 2, dogs: 0, name: "", email: "", phone: "", address: "", agreed: false, signature: "", step: 1, promo: "" };
+    try { st.promo = sessionStorage.getItem(PROMO_KEY) || ""; } catch (e) {}
     // Pre-fill from a stored discount code so the credit is clearly theirs.
     var disc = window.BMGDiscount && window.BMGDiscount.current && window.BMGDiscount.current();
     if (disc) { if (disc.name) st.name = disc.name; if (disc.email) st.email = disc.email; }

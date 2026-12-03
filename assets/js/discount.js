@@ -325,7 +325,10 @@
     absorbUrlCode().then(function () {
       syncBanner();
       // First-visit popup: once per browser, and never for a guest who's already booked.
-      if (!seen() && state() !== "redeemed") {
+      // Skipped for visitors arriving from a promo e-mail link (?promo= / ?cal=):
+      // they're heading for the calendar with a better offer already in hand.
+      var fromLink = /[?&](promo|cal)=/.test(window.location.search);
+      if (!seen() && state() !== "redeemed" && !fromLink) {
         markSeen();
         setTimeout(open, 1200);
       } else {

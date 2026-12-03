@@ -57,5 +57,14 @@ window.BMGConfig = {
     supabaseUrl: "https://lgjnssklvdblzohibzpw.supabase.co",       // Settings → API → Project URL
     supabaseAnonKey: "sb_publishable_fTsNp10j8FnIYbXc1CrN_Q_Myem4vAR", // Settings → API → publishable key
     table: "discount_signups"
-  }
+  },
+
+  /* Promo codes guests type in step 1 of the booking form. Each takes a flat
+     amount off the total when the CHECK-IN date falls in its window. A promo
+     replaces the first-booking discount instead of stacking with it. Remove a
+     code (or let its window pass) to switch it off. */
+  promoCodes: [
+    { code: "WINTER100", amount: 100, checkInFrom: "2026-12-01", checkInThrough: "2027-01-31",
+      label: "Winter promo (WINTER100)", rule: "for check-ins in December 2026 or January 2027" }
+  ]
 };

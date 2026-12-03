@@ -930,6 +930,13 @@ a.venue:hover .venue__link { color: var(--pine-dark); }
 
 /* Discount line inside the booking cost summary (booking.js) */
 .bk-row--disc { color: var(--pine); font-weight: 500; }
+.bk-promo { margin: 14px 0 4px; }
+.bk-promo__row { display: flex; gap: 8px; }
+.bk-promo__row input { flex: 1; text-transform: uppercase; letter-spacing: .08em; }
+.bk-promo__row .btn { padding: 10px 16px; white-space: nowrap; color: var(--pine); border: 1px solid var(--pine); background: transparent; }
+.bk-promo__row .btn:hover { background: var(--pine); color: #fff; }
+.bk-promo__msg { font-size: 13px; color: var(--pine); min-height: 1em; margin-top: 4px; }
+.bk-promo__msg.is-err { color: #a8442f; }
 .bk-row--disc span:last-child { white-space: nowrap; }
 
 /* Homepage banner — shown/hidden + filled by discount.js per visitor state */
