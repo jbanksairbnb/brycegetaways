@@ -21,7 +21,7 @@
   // The winter offer. Change these two numbers to change the e-mail.
   var WINTER_OFFER = { amount: 100, code: "WINTER100", monthsLabel: "December or January", endsLabel: "January 31, 2027" };
   // "Check dates & book" opens the Cabin's calendar with the code ready to use.
-  var CALENDAR = SITE + "index.html?cal=modern&promo=" + WINTER_OFFER.code + "#homes";
+  var CALENDAR = SITE + "index.html?cal=chalet&promo=" + WINTER_OFFER.code + "#homes";
 
   var C = {
     night: "#16302a", pine: "#2c453a", snow: "#ffffff", bone: "#f7f5f1",

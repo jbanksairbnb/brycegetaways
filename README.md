@@ -159,8 +159,8 @@ owner's message, a "winter gift" box ($100 off a stay in December 2026 or Januar
   automatically for check-ins Dec 1, 2026 – Jan 31, 2027. Codes live in
   `site-config.js` → `promoCodes`; a promo replaces the first-booking $50
   rather than stacking. Keep the code in `WINTER_OFFER` in step with it.
-- "Check dates & book" links to `index.html?cal=modern&promo=WINTER100`, which
-  opens the calendar on The Cabin. `?cal=chalet` opens The Chalet.
+- "Check dates & book" links to `index.html?cal=chalet&promo=WINTER100`, which
+  opens the calendar on The Chalet. `?cal=modern` opens The Cabin.
 
 ## Booking requests & the signed agreement
 
